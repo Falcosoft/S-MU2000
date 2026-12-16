@@ -1,4 +1,4 @@
-# Test branch: publish plug-in artifacts for upstream verification.
+# Test branch: publish plug-in artifacts for upstream verification (automatic or manual run).
 # Build every target on every platform, on each commit.
 #
 # ROMs are local-only and never committed, so the audio tests skip
