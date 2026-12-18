@@ -22,10 +22,6 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#if defined(_WIN32) && !defined(_WIN64)
-#include <malloc.h>
-#include <new>
-#endif
 
 #include "compat/platform.h"
 #include "compat/realtime.h"
@@ -70,20 +66,6 @@ bool read_file(const std::string &path, std::vector<u8> &out, size_t expect)
 
 
 static std::atomic<int> g_live_instances{0};
-
-#if defined(_WIN32) && !defined(_WIN64)
-void *mu2000::operator new(std::size_t n)
-{
-	if (void *p = _aligned_malloc(n, 16))
-		return p;
-	throw std::bad_alloc();
-}
-
-void mu2000::operator delete(void *p) noexcept
-{
-	_aligned_free(p);
-}
-#endif
 
 mu2000::mu2000()
 {

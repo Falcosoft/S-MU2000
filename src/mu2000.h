@@ -39,20 +39,12 @@
 #include <deque>
 #include <map>
 #include <memory>
-#include <cstddef>
 #include <thread>
 #include <string>
 
 class mu2000
 {
 public:
-#if defined(_WIN32) && !defined(_WIN64)
-	// Win32 CRT malloc is only guaranteed to provide 8-byte alignment, but
-	// mu2000 contains 16-byte-aligned SSE storage. Allocate the whole object
-	// explicitly aligned so constructors may safely use aligned SSE stores.
-	static void *operator new(std::size_t n);
-	static void operator delete(void *p) noexcept;
-#endif
 	mu2000();
 	~mu2000();
 
